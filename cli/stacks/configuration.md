@@ -213,6 +213,8 @@ It's _very important to note_ that adding a stack to `wants` _does not alter the
 stack to run before or after another you must also use the `before` and `after` attributes.
 :::
 
+`terramate list --run-order` lists the stacks that `wants` adds, as `terramate run` runs them. `terramate list` without `--run-order` and `--no-recursive` do not add them.
+
 ### `wanted_by`
 
 This attribute is similar to `stack.wants` but works reversely. That is, using the same hierarchy as above, we could

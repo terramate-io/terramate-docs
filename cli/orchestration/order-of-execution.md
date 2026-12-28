@@ -25,3 +25,13 @@ In addition to automatical detected order via implicit rules, stacks can be conf
 Stacks can be configured to be executed `before` a set of stacks and/or `after` a set of stacks.
 
 This order can be defined at stack creation time or changed at any point in time.
+
+## Stacks That Are Not Selected
+
+The order of the selected stacks also holds through stacks that are not selected, e.g. with `--changed`.
+If `a` runs before `b` and `b` before `c`, `a` runs before `c` also when `b` is not selected.
+The same holds for nested stacks: a parent stack runs before a stack nested two levels below it also when the stack in between is not selected.
+
+A cycle of `before` and `after` fails the command if it is connected to a selected stack, also when the stacks in the cycle are not selected.
+
+`terramate list --run-order` prints the order in which `terramate run` runs the selected stacks without `--parallel`.

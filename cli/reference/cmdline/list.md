@@ -74,7 +74,8 @@ terramate list --changed --only-all-dependents
 - `--why`: Show the reason why a stack has changed.
 - `--status=<status>`: Filter by status on Terramate Cloud.
   - If the experimental deployment targets option is enabled, `--target` is required (see [run](./run#tmc-deployment-targets)).
-- `--run-order`: Sort stacks by order of execution.
+- `--run-order`: List the stacks in the order in which `run` runs them, without `--parallel`.
+  It also lists the stacks that `stack.wants` or `stack.wanted_by` add, as `run` runs them. `list` without `--run-order` does not add them.
 
 ### Dependency Filters
 

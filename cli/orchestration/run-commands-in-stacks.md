@@ -41,7 +41,9 @@ terramate --chdir path/to/tree run -- echo "hello from subtree"
 
 ### Filter a specific stack
 
-When selecting a specific stack using the `--chdir` command line option the selected stack and all nested stacks will be selected. To only execute the parent stack, using the `--no-recursive` command line option will ensure, that no child stacks will be executed.
+When selecting a specific stack using the `--chdir` command line option the selected stack and all nested stacks will be selected. To run only that stack, use the `--no-recursive` command line option.
+It runs neither the nested stacks nor the stacks that `stack.wants` or `stack.wanted_by` would add.
+If the directory is not a stack, the command fails.
 
 ```hcl
 terramate --chdir path/to/parent-stack run --no-recursive -- echo "hello from stack"

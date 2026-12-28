@@ -50,7 +50,10 @@ Continues executing the script even if errors occur.
 Shows what would happen without executing the script.
 
 - **`--no-recursive`**
-Runs the script only in the current stack without traversing subdirectories.
+Runs the script only in the stack of the current directory.
+Nested stacks are not run, and neither are the stacks that `stack.wants` or `stack.wanted_by` would add.
+The dependency filters, e.g. `--include-all-dependencies`, still add stacks.
+If the current directory is not a stack, the command fails.
 
 - **`--status=status`**
 Filters stacks based on Terramate Cloud status (e.g., `unhealthy`).

@@ -164,7 +164,10 @@ terramate run [options] -- <cmd ...>
 
 - `--no-recursive`
 
-  Do not recurse into nested child stacks. If executed in a non-stack directory, no stacks will be run.
+  Run the command only in the stack of the current directory.
+  Nested stacks are not run, and neither are the stacks that `stack.wants` or `stack.wanted_by` would add.
+  The dependency filters, e.g. `--include-all-dependencies`, still add stacks.
+  If the current directory is not a stack, the command fails.
 
 - `--dry-run`
 
